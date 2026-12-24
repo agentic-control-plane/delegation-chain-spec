@@ -1,6 +1,16 @@
 # Agent Delegation Chain Specification (ADCS)
 
-> An open spec for **agent-to-agent delegation chains**: the chain of A2A hops that begins with a human and extends through autonomous agents. Defines a JSON data structure plus normative semantics for scope narrowing, budget propagation, cycle prevention, identity preservation, and audit emission.
+When one agent asks another to do work, who authorized it, which tools may the child use, and how much can it spend? ADCS proposes a shared JSON record and rules for answering those questions at every handoff.
+
+### Read one handoff
+
+Open the [Claude Code example](examples/claude-code-subagent.json) and compare the two entries in `links`:
+
+- The parent can use `Bash`. The Explore subagent cannot.
+- `remainingBudgetCents` goes from `1000` for the parent to `200` for the child.
+- Each run has its own `agentRunId`, but the chain keeps one `originSub` for the human who started the work.
+
+The record describes the limits. The runtime must enforce them. Start with the [scope intersection](conformance/intersect-scopes.json), [budget](conformance/compute-child-budget.json) and [cycle detection](conformance/detect-cycle.json) cases to check an implementation.
 
 [**Read the spec → `SPEC.md`**](./SPEC.md)
 &nbsp; · &nbsp; [JSON Schema](./schema/chain.schema.json)

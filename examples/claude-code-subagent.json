@@ -11,7 +11,7 @@
       "agentRunId": "session_20260416_103200",
       "agentName": "Claude Code (interactive)",
       "effectiveScopes": ["fs.*", "shell.*", "web.*"],
-      "effectiveTools": ["Bash", "Read", "Write", "Edit", "WebFetch", "Agent"],
+      "effectiveTools": ["Bash", "Read", "Grep", "Glob", "Write", "Edit", "WebFetch", "Agent"],
       "remainingBudgetCents": 1000,
       "delegatedAt": "2026-04-16T10:32:00Z"
     },
